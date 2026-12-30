@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قالب النظام الداخلي | NDS</title>
+    <link rel="stylesheet" href="../system-shell/cp-dark-nav.css" />
+    <!-- ملفات NDS تتحمل قبل أول رسم للصفحة: يمنع اختفاء الأيقونات والمحتوى لحظة التنقل بين الصفحات -->
+    <link rel="stylesheet" href="../assets/css/nds.critical.min.css" data-nds-defer />
+    <link rel="stylesheet" href="../assets/css/nds-main.min.css" data-nds-defer="main" />
+    <link rel="stylesheet" href="../assets/css/nds-icons.min.css" />
+    <link rel="stylesheet" href="../assets/css/hgi-rounded-stroke-min.css" />
+    <link rel="preload" href="../system-shell/logo-white.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="../assets/js/nds-main.min.js" as="script" />
+    <link rel="preload" href="../assets/js/nds-delegated.min.js" as="script" />
+    <link rel="preload" href="../assets/js/nds-extras.min.js" as="script" />
+    <!-- تحميل خط NDS مبكرا حتى لا يظهر النص بخط بديل ثم يتبدل -->
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSansArabic-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="../assets/fonts/IBMPlexSansArabic-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSansArabic-SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="../assets/fonts/IBMPlexSansArabic-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-Regular-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-Medium-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-SemiBold-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="../assets/fonts/IBMPlexSans-Bold-Latin1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <script src="../assets/js/pages/template.js"></script>
+    <script>
+      /* أول ما تفتح الصفحة نعرض المحتوى بشكله النهائي بدل هياكل التحميل (انظر nds-portal.css).
+       لو الـ JS تأخر أكثر من 800ms بعد تحميل الصفحة (نت بطيء) نرجع هياكل التحميل حقت NDS. */
+      document.documentElement.classList.add('cp-instant');
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          document.documentElement.classList.remove('cp-instant');
+        }, 800);
+      });
+    </script>
+    <link rel="stylesheet" href="../system-shell/system-shell.css?v=2" />
+    <link rel="stylesheet" href="../system-shell/cp-components.css" />
+    <link rel="stylesheet" href="../system-shell/cp-media.css" />
+    <script src="../system-shell/cp-ui.js"></script>
+  </head>
+
+  <!--
+  قالب النظام الداخلي (نفس هيكل نظام « »):
+  القائمة الجانبية الخضراء + الشريط العلوي + بطاقة المحتوى + التذييل، للكمبيوتر والجوال.
+  التخصيصات كلها في system-shell/system-shell.css تحت كلاس .cp-shell، وملفات NDS ما تنعدل.
+-->
+  <body class="nds-full-width cp-shell">
+    <a class="nds-skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+
+    <main>
+      <div class="nds-content-layout nds-wSideMenu cp-layout">
+        <!-- ===== القائمة الجانبية ===== -->
+        <aside class="nds-sidemenu" aria-label="القائمة الجانبية">
+          <!-- زر NDS الأصلي لفتح القائمة: مخفي، وزر القائمة في الشريط العلوي يضغطه -->
+          <button class="nds-sidemenu-toggle nds-btn nds-peek" aria-label="القائمة الجانبية" hidden>
+            <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+            <span class="nds-label nds-truncate">القائمة</span>
+          </button>
+
+          <!-- زر إغلاق القائمة (يظهر بس على الجوال) -->
+          <button
+            type="button"
+            class="nds-btn nds-subtle nds-oncolor nds-icon-only nds-circle cp-menu-close"
+            aria-label="إغلاق القائمة"
+            onclick="var t=document.querySelector('.nds-sidemenu-toggle'); if(t) t.click();"
+          >
+            <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+          </button>
+
+          <!-- الشعار الأبيض -->
+          <a class="cp-side-logo" href="system-shell-template.html">
+            <img
+              src="../system-shell/logo-white.webp"
+              alt="أمانة العاصمة المقدسة"
+              width="200"
+              height="37"
+              fetchpriority="high"
+              decoding="sync"
+            />
+          </a>
+
+          <nav class="nds-drawer nds-oncolor">
+            <div class="nds-scroll-more">
+              <ul class="nds-drawer-list nds-scroll-more-content">
+                <!-- رابط مفرد (العنصر المحدد عليه data-state="active" و aria-current="page") -->
+                <li data-state="active">
+                  <a
+                    class="nds-btn nds-subtle nds-oncolor nds-indicator"
+                    data-state="active"
+                    aria-current="page"
+                    href="system-shell-template.html"
+                  >
+                    <i class="hgi hgi-stroke hgi-home-01" aria-hidden="true"></i>
+                    <span class="nds-label">الرئيسية</span>
+                  </a>
+                </li>
+
+                <!-- مجموعة بعناصر فرعية: الفاصل فوقها يظهر بس لما تنفتح -->
+                <li class="cp-menu-divider" aria-hidden="true"><hr class="nds-divider nds-oncolor nds-md" /></li>
+                <li>
+                  <button type="button" class="nds-btn nds-subtle nds-oncolor nds-indicator" aria-expanded="false">
+                    <i class="hgi hgi-stroke hgi-user-multiple" aria-hidden="true"></i>
+                    <span class="nds-label">المستخدمون</span>
+                  </button>
+                  <ul>
+                    <li>
+                      <a class="nds-btn nds-subtle nds-oncolor nds-indicator" href="system-shell-users.html">
+                        <span class="nds-label">قائمة المستخدمين</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="nds-btn nds-subtle nds-oncolor nds-indicator" href="system-shell-users-add.html">
+                        <span class="nds-label">إضافة مستخدم جديد</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <li class="cp-menu-divider" aria-hidden="true"><hr class="nds-divider nds-oncolor nds-md" /></li>
+                <li>
+                  <button type="button" class="nds-btn nds-subtle nds-oncolor nds-indicator" aria-expanded="false">
+                    <i class="hgi hgi-stroke hgi-building-06" aria-hidden="true"></i>
+                    <span class="nds-label">الإدارات</span>
+                  </button>
+                  <ul>
+                    <li>
+                      <a class="nds-btn nds-subtle nds-oncolor nds-indicator" href="#">
+                        <span class="nds-label">قائمة الإدارات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="nds-btn nds-subtle nds-oncolor nds-indicator" href="#">
+                        <span class="nds-label">إضافة إدارة</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- عنصر فرعي عليه عدد (cp-menu-count) -->
+                <li class="cp-menu-divider" aria-hidden="true"><hr class="nds-divider nds-oncolor nds-md" /></li>
+                <li>
+                  <button type="button" class="nds-btn nds-subtle nds-oncolor nds-indicator" aria-expanded="false">
+                    <i class="hgi hgi-stroke hgi-award-05" aria-hidden="true"></i>
+                    <span class="nds-label">الطلبات</span>
+                  </button>
+                  <ul>
+                    <li>
+                      <a class="nds-btn nds-subtle nds-oncolor nds-indicator" href="#">
+                        <span class="nds-label">قائمة الطلبات</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="nds-btn nds-subtle nds-oncolor nds-indicator" href="#">
+                        <span class="nds-label">طلب جديد</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="nds-btn nds-subtle nds-oncolor nds-indicator" href="#">
+                        <span class="nds-label">الطلبات المرفوضة</span>
+                        <span class="cp-menu-count" aria-label="3">3</span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <li class="cp-menu-divider" aria-hidden="true"><hr class="nds-divider nds-oncolor nds-md" /></li>
+                <li>
+                  <a class="nds-btn nds-subtle nds-oncolor nds-indicator" href="#">
+                    <i class="hgi hgi-stroke hgi-checkmark-badge-01" aria-hidden="true"></i>
+                    <span class="nds-label">الاعتماد</span>
+                    <span class="cp-menu-count" aria-label="6">6</span>
+                  </a>
+                </li>
+
+                <li>
+                  <a class="nds-btn nds-subtle nds-oncolor nds-indicator" href="#">
+                    <i class="hgi hgi-stroke hgi-analytics-up" aria-hidden="true"></i>
+                    <span class="nds-label">التقارير والإحصاءات</span>
+                  </a>
+                </li>
+              </ul>
+              <button class="nds-show-more nds-btn nds-subtle nds-oncolor" aria-label="عرض المزيد">
+                <i class="nds-icon nds-hgi-arrow-down-01" aria-hidden="true"></i>
+              </button>
+            </div>
+          </nav>
+
+          <!-- الجوال (أقل من 960): اسم المستخدم أسفل القائمة بدل الشريط العلوي -->
+          <div class="cp-side-user">
+            <div class="cp-side-user-info">
+              <div class="nds-avatar nds-md">
+                <i class="nds-icon nds-icon-avatar" aria-hidden="true"></i>
+              </div>
+              <div class="cp-side-user-text">
+                <span class="cp-side-user-name">اسم المستخدم</span>
+                <span class="cp-side-user-sub">اليوم : <span class="cp-hijri"></span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- آخر القائمة: تسجيل الخروج (للجوال بس) ودليل الاستخدام، بنفس شكل عناصر القائمة -->
+          <nav class="nds-drawer nds-oncolor cp-side-help" aria-label="الحساب والمساعدة">
+            <ul class="nds-drawer-list">
+              <li class="cp-side-logout-item">
+                <button type="button" class="nds-btn nds-subtle nds-oncolor nds-indicator">
+                  <i class="hgi hgi-stroke hgi-logout-01" aria-hidden="true"></i>
+                  <span class="nds-label">تسجيل الخروج</span>
+                </button>
+              </li>
+              <li>
+                <a class="nds-btn nds-subtle nds-oncolor nds-indicator" href="#">
+                  <i class="hgi hgi-stroke hgi-help-circle" aria-hidden="true"></i>
+                  <span class="nds-label">دليل الاستخدام</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
+
+        <div class="nds-content" id="main-content">
+          <!-- ===== الشريط العلوي =====
+             الكمبيوتر: اسم النظام يمين، والدليل والتنبيهات والمستخدم والخروج يسار.
+             الجوال: زر القائمة + اسم النظام في النص، والمستخدم والخروج داخل القائمة -->
+          <div class="cp-topbar">
+            <div class="nds-toolbar">
+              <div class="nds-bar-start">
+                <button
+                  type="button"
+                  class="nds-btn nds-secondary-outline nds-icon-only cp-menu-btn"
+                  aria-label="القائمة الجانبية"
+                  onclick="var t=document.querySelector('.nds-sidemenu-toggle'); if(t) t.click();"
+                >
+                  <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+                </button>
+                <span class="cp-brand-name">اسم النظام</span>
+              </div>
+              <div class="nds-bar-end">
+                <a
+                  class="nds-btn nds-secondary-outline nds-icon-only nds-tooltip cp-help-btn"
+                  data-tooltip-hover="500"
+                  href="#"
+                  title="دليل الاستخدام"
+                  aria-label="دليل الاستخدام"
+                >
+                  <i class="hgi hgi-stroke hgi-help-circle" aria-hidden="true"></i>
+                </a>
+                <!-- جرس التنبيهات (dropmenu): العدد على الأيقونة، وعلى الجوال يبقى في طرف الشريط -->
+                <div class="nds-dropmenu cp-bell">
+                  <button
+                    type="button"
+                    class="nds-btn nds-secondary-outline nds-icon-only nds-dropmenu-trigger nds-tooltip"
+                    data-tooltip-hover="500"
+                    title="التنبيهات"
+                    aria-label="التنبيهات"
+                  >
+                    <i class="nds-icon nds-hgi-notification-02" aria-hidden="true"><span class="nds-badge">2</span></i>
+                  </button>
+                  <div class="nds-dropmenu-menu cp-bell-menu" hidden>
+                    <div class="cp-bell-head">
+                      <span class="cp-bell-title">التنبيهات</span>
+                    </div>
+                    <p class="cp-notif-empty">مكان آخر التنبيهات.</p>
+                  </div>
+                </div>
+                <div class="cp-user">
+                  <div class="nds-avatar nds-lg">
+                    <i class="nds-icon nds-icon-avatar" aria-hidden="true"></i>
+                  </div>
+                  <div class="cp-user-text">
+                    <span class="cp-user-name">اسم المستخدم</span>
+                    <span class="cp-user-sub">اليوم : <span class="cp-hijri"></span></span>
+                  </div>
+                </div>
+                <a
+                  class="nds-btn nds-secondary-outline nds-icon-only nds-tooltip logout"
+                  data-tooltip-hover="500"
+                  href="#"
+                  title="تسجيل خروج"
+                  aria-label="تسجيل خروج"
+                >
+                  <i class="hgi hgi-stroke hgi-logout-01" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== بطاقة المحتوى (محتوى الصفحة هنا) ===== -->
+          <div class="cp-page">
+            <!-- رأس الرئيسية: ترحيب بخلفية خضراء فاتحة -->
+            <section class="nds-content-section nds-brand cp-page-head cp-home-head">
+              <div class="nds-section-wrapper">
+                <div class="nds-section-head">
+                  <h1 class="nds-section-title">أهلا بك، اسم المستخدم</h1>
+                  <p class="nds-section-description nds-full">وصف مختصر للنظام وهدفه، يظهر للمستخدم أول ما يدخل.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- للمتابعة: بطاقات إحصائية (nds-statistic)، وكل بطاقة رابط -->
+            <section class="nds-content-section cp-home-sec">
+              <h2 class="cp-home-title">للمتابعة</h2>
+              <div class="nds-grid" style="--max-col: 2; --mid-col: 2; --min-col: 2">
+                <a class="nds-card nds-statistic nds-stroke cp-home-card" href="#">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon">
+                      <span class="nds-featured-icon nds-circle nds-lg"
+                        ><i class="hgi hgi-stroke hgi-clock-01" aria-hidden="true"></i
+                      ></span>
+                    </div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-number">6</span>
+                      <p class="nds-card-description">بانتظار الاعتماد</p>
+                    </div>
+                  </div>
+                </a>
+                <a class="nds-card nds-statistic nds-stroke cp-home-card" href="#">
+                  <div class="nds-card-header">
+                    <div class="nds-card-featured-icon">
+                      <span class="nds-featured-icon nds-circle nds-lg"
+                        ><i class="hgi hgi-stroke hgi-cancel-circle" aria-hidden="true"></i
+                      ></span>
+                    </div>
+                  </div>
+                  <div class="nds-card-content">
+                    <div class="nds-card-text">
+                      <span class="nds-card-number">3</span>
+                      <p class="nds-card-description">طلبات مرفوضة</p>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </section>
+
+            <!-- الوصول السريع: قائمة تعريفات، وكل عنصر بطاقة رابط -->
+            <section class="nds-content-section cp-home-sec">
+              <h2 class="cp-home-title">الوصول السريع</h2>
+              <div
+                class="nds-definition-list nds-grid cp-quick-list"
+                style="
+                  --max-col: 2;
+                  --mid-col: 2;
+                  --min-col: 1;
+                  --dl-title-FS: var(--typo-text-md-FS);
+                  --dl-desc-FS: var(--typo-text-sm-FS);
+                "
+              >
+                <a class="nds-definition-item nds-card nds-stroke" href="#">
+                  <span class="nds-item-title">
+                    <span class="nds-featured-icon nds-circle nds-sm"
+                      ><i class="hgi hgi-stroke hgi-add-01" aria-hidden="true"></i
+                    ></span>
+                    <span class="nds-label">طلب جديد</span>
+                  </span>
+                  <span class="nds-item-desc">إنشاء طلب جديد وإرساله للاعتماد.</span>
+                </a>
+                <a class="nds-definition-item nds-card nds-stroke" href="#">
+                  <span class="nds-item-title">
+                    <span class="nds-featured-icon nds-circle nds-sm"
+                      ><i class="hgi hgi-stroke hgi-user-add-01" aria-hidden="true"></i
+                    ></span>
+                    <span class="nds-label">إضافة مستخدم</span>
+                  </span>
+                  <span class="nds-item-desc">إضافة مستخدم وتحديد صلاحياته.</span>
+                </a>
+              </div>
+            </section>
+          </div>
+
+          <!-- ===== التذييل: يلتصق أسفل الشاشة لو الصفحة قصيرة ===== -->
+          <footer class="cp-footer">
+            جميع الحقوق محفوظة لدى <a class="nds-link" href="#">أمانة العاصمة المقدسة</a> · تطوير: وكالة التحول الرقمي
+          </footer>
+        </div>
+      </div>
+    </main>
+
+    <script src="../assets/js/pages/template-2.js"></script>
+    <script defer src="../assets/js/nds-main.min.js"></script>
+  </body>
+</html>

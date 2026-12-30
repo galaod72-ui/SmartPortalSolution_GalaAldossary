@@ -1,0 +1,49 @@
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#modal-wasel .nds-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.wi-verify-hint {
+  color: var(--text-subtle, #6b7280);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.wi-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  padding: 0 2px;
+  min-height: auto;
+}
+
+/* إبقاء حقول NDS بالعرض الكامل وزرار التحقق بمظهر NDS قياسي واضح */
+#waselForm .nds-form-container,
+#waselForm .nds-form-control,
+#waselForm .nds-input {
+  width: 100%;
+  max-width: 100%;
+}
+#waselForm .wi-verify-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: var(--spacing-xs, 8px);
+}
+#waselForm .wi-verify-action .nds-btn {
+  flex: 0 0 auto;
+  min-width: 96px;
+}
+
+/* مطابقة أسلوب أيقونات التفاصيل في المرجع */
+
+#waselResultSection .cp-view-details:first-child,
+#waselResultSection .nds-accordion:first-of-type,
+#waselResultSection .nds-accordion:first-of-type .nds-accordion-item {
+  border-top: 0 !important;
+  margin-top: 0 !important;
+}

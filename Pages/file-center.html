@@ -1,0 +1,641 @@
+<!-- Page Updated by Gala Aldossary - 0506502736 -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="format-detection" content="telephone=no" />
+    <title>مركز الملفات | NDS</title>
+    <link rel="stylesheet" href="../system-shell/cp-dark-nav.css" />
+    <link rel="stylesheet" href="../assets/css/nds.critical.min.css" data-nds-defer />
+    <link rel="stylesheet" href="../assets/css/nds-main.min.css" data-nds-defer="main" />
+    <link rel="stylesheet" href="../assets/css/nds-icons.min.css" />
+    <link rel="stylesheet" href="../assets/css/hgi-rounded-stroke-min.css" />
+    <link rel="preload" href="../system-shell/logo-white.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="../assets/js/nds-main.min.js" as="script" />
+    <link rel="preload" href="../assets/js/nds-delegated.min.js" as="script" />
+    <link rel="preload" href="../assets/js/nds-extras.min.js" as="script" />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-Regular-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-Medium-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-SemiBold-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="../assets/fonts/IBMPlexSans-Bold-Latin1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../system-shell/system-shell.css?v=4" />
+    <link rel="stylesheet" href="../system-shell/cp-components.css" />
+    <script src="../system-shell/cp-theme-boot.js"></script>
+
+    <link rel="stylesheet" href="../system-shell/cp-form-rows.css" />
+    <script src="../system-shell/cp-utils.js"></script>
+    <link rel="stylesheet" href="../system-shell/cp-media.css" />
+    <script src="../system-shell/cp-ui.js"></script>
+  </head>
+
+  <body class="nds-full-width cp-shell">
+    <a class="nds-skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+
+    <main>
+      <div class="nds-content-layout nds-wSideMenu cp-layout">
+        <!-- Shared Sidebar-->
+        <aside
+          class="nds-sidemenu"
+          id="appSidebar"
+          aria-label="القائمة الجانبية"
+          data-active="file-center.html"
+        ></aside>
+        <script src="../assets/js/components/sidebar.js"></script>
+
+        <div class="nds-content" id="main-content">
+          <!-- ===== Upper Banner ===== -->
+          <script src="../system-shell/cp-shell.js" data-part="topbar"></script>
+
+          <!-- ===== Page Content  ===== -->
+          <div class="cp-page">
+            <section class="nds-content-section cp-page-head">
+              <nav class="nds-breadcrumb-nav" aria-label="مسار التنقل"><ol class="nds-breadcrumb" id="crumb"></ol></nav>
+              <div class="nds-section-wrapper">
+                <div class="nds-section-head">
+                  <div class="nds-section-action nds-minimal nds-rowView" id="listActions">
+                    <button
+                      type="button"
+                      id="btnReports"
+                      data-modal-target="modal-rep"
+                      class="nds-btn nds-secondary-outline nds-lead-icon"
+                    >
+                      <i class="hgi hgi-stroke hgi-file-02" aria-hidden="true"></i
+                      ><span class="nds-label">التقارير</span></button
+                    ><button type="button" id="btnAdd" class="nds-btn nds-primary nds-lead-icon">
+                      <i class="hgi hgi-stroke hgi-add-01" aria-hidden="true"></i
+                      ><span class="nds-label">إضافة ملف جديد</span>
+                    </button>
+                  </div>
+                  <div class="nds-section-action nds-rowView cp-view-actions" id="detActions" hidden>
+                    <button type="button" id="dEdit" class="nds-btn nds-secondary-outline nds-lead-icon">
+                      <i class="hgi hgi-stroke hgi-edit-02" aria-hidden="true"></i
+                      ><span class="nds-label">تعديل</span></button
+                    ><button type="button" onclick="window.print()" class="nds-btn nds-secondary-outline nds-lead-icon">
+                      <i class="hgi hgi-stroke hgi-printer" aria-hidden="true"></i
+                      ><span class="nds-label">طباعة</span></button
+                    ><button
+                      type="button"
+                      id="dDel"
+                      class="nds-btn nds-secondary-outline nds-destructive nds-lead-icon"
+                    >
+                      <i class="hgi hgi-stroke hgi-delete-02" aria-hidden="true"></i><span class="nds-label">حذف</span>
+                    </button>
+                  </div>
+                  <h1 class="nds-section-title" id="pTitle"></h1>
+                  <p class="nds-section-description" id="pSub"></p>
+                </div>
+              </div>
+            </section>
+            <hr class="nds-divider" />
+            <section class="nds-content-section" id="listSection">
+              <div class="nds-toolbar">
+                <div class="nds-bar-row">
+                  <div class="nds-bar-start">
+                    <span class="nds-bar-text" data-paged-target="tb" data-selection-target="tb"
+                      ><span class="nds-records-view"
+                        >عرض <b data-paged-from>0</b>&ndash;<b data-paged-to>0</b> من أصل
+                        <b data-paged-count>0</b> ملف</span
+                      ><span class="nds-selection-view" hidden
+                        ><b data-selection-count>0</b> محدد من أصل <b data-paged-count>0</b> ملف</span
+                      ><button type="button" data-selection-all hidden>(<b>تحديد الكل</b>)</button
+                      ><button type="button" data-selection-clear hidden>(<b>إلغاء التحديد</b>)</button></span
+                    >
+                  </div>
+                  <div class="nds-bar-end">
+                    <button
+                      type="button"
+                      id="bulk-delete"
+                      hidden
+                      class="nds-btn nds-primary nds-destructive nds-md nds-lead-icon"
+                    >
+                      <i class="hgi hgi-stroke hgi-delete-02" aria-hidden="true"></i
+                      ><span class="nds-label">حذف المحدد</span>
+                    </button>
+                    <div class="nds-dropmenu" data-columns-target="tbl">
+                      <button class="nds-btn nds-neutral nds-md nds-menu-btn nds-dropmenu-trigger" type="button">
+                        <i class="nds-icon nds-hgi-view-off-slash" aria-hidden="true"></i
+                        ><span class="nds-label">عرض الحقول</span>
+                      </button>
+                      <div class="nds-dropmenu-menu" hidden>
+                        <div class="nds-dropmenu-scroll">
+                          <fieldset
+                            class="nds-form-group nds-check-group nds-dropmenu-group"
+                            data-columns-list
+                            data-no-auto-close
+                          >
+                            <legend class="nds-label">الأعمدة الظاهرة</legend>
+                          </fieldset>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-bar-row">
+                  <div class="nds-form-container nds-search-box" data-filter-target="tb">
+                    <div class="nds-search-content">
+                      <div class="nds-form-control">
+                        <i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i
+                        ><input
+                          type="text"
+                          class="nds-search-input"
+                          placeholder="الاضافة أو عنوان الملف"
+                          aria-label="الاضافة أو عنوان الملف"
+                        />
+                        <div class="nds-form-action">
+                          <button class="nds-btn nds-subtle nds-clear" type="button" hidden aria-label="مسح البحث">
+                            <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <button class="nds-btn nds-secondary-outline nds-search-btn cp-search-btn-white" type="button">
+                        <i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i
+                        ><span class="nds-label" data-hidden="sm sr">بحث</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="nds-dropmenu nds-filter cp-filter">
+                    <button class="nds-btn nds-neutral nds-menu-btn nds-filter-btn nds-dropmenu-trigger" type="button">
+                      <i class="hgi hgi-stroke hgi-filter" aria-hidden="true"></i
+                      ><span class="nds-label" data-hidden="sm sr">تصفية</span>
+                    </button>
+                    <div class="nds-dropmenu-menu" hidden>
+                      <div class="nds-dropmenu-scroll">
+                        <div class="nds-form-container nds-search-box cp-filter-search" data-filter="search">
+                          <div class="nds-search-content">
+                            <div class="nds-form-control">
+                              <input
+                                type="text"
+                                class="nds-search-input"
+                                placeholder="بحث سريع"
+                                aria-label="بحث سريع"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="nds-dropmenu-footer">
+                        <hr class="nds-divider" />
+                        <div class="nds-dropmenu-action">
+                          <button
+                            class="nds-btn nds-secondary nds-dropmenu-item"
+                            type="button"
+                            data-filter-action="clear"
+                            data-no-auto-close
+                          >
+                            <span class="nds-label">إعادة تعيين</span></button
+                          ><button
+                            class="nds-btn nds-primary nds-dropmenu-item"
+                            type="button"
+                            data-filter-action="apply"
+                          >
+                            <span class="nds-label">تطبيق</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-bar-row">
+                  <div class="nds-bar-start">
+                    <div class="nds-filter-applied" data-filter-target="tb" hidden>
+                      <span class="nds-label">الفلاتر المطبقة:</span>
+                      <div class="nds-chips"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="nds-block cp-table-wrap">
+                <table id="tbl" class="nds-table nds-sortable" data-export-name="file-center">
+                  <thead>
+                    <tr>
+                      <th>
+                        <div class="nds-form-container nds-check-container">
+                          <div class="nds-form-control">
+                            <input type="checkbox" class="nds-check" aria-label="تحديد الكل" />
+                          </div>
+                        </div>
+                      </th>
+                      <th data-columns-lock>
+                        <div class="nds-col-header">
+                          <span class="nds-label">الرقم</span>
+                          <div class="nds-col-actions">
+                            <button
+                              type="button"
+                              class="nds-btn nds-subtle nds-sort-btn nds-icon-only"
+                              aria-label="ترتيب حسب الرقم"
+                            >
+                              <i class="nds-icon nds-hgi-sorting-05 nds-sort-icon" aria-hidden="true"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="nds-col-header">
+                          <span class="nds-label">تاريخ الاضافة</span>
+                          <div class="nds-col-actions">
+                            <button
+                              type="button"
+                              class="nds-btn nds-subtle nds-sort-btn nds-icon-only"
+                              aria-label="ترتيب حسب تاريخ الاضافة"
+                            >
+                              <i class="nds-icon nds-hgi-sorting-05 nds-sort-icon" aria-hidden="true"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="nds-col-header">
+                          <span class="nds-label">عنوان الملف</span>
+                          <div class="nds-col-actions">
+                            <button
+                              type="button"
+                              class="nds-btn nds-subtle nds-sort-btn nds-icon-only"
+                              aria-label="ترتيب حسب عنوان الملف"
+                            >
+                              <i class="nds-icon nds-hgi-sorting-05 nds-sort-icon" aria-hidden="true"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="nds-col-header">
+                          <span class="nds-label">وصف الملف</span>
+                          <div class="nds-col-actions">
+                            <button
+                              type="button"
+                              class="nds-btn nds-subtle nds-sort-btn nds-icon-only"
+                              aria-label="ترتيب حسب وصف الملف"
+                            >
+                              <i class="nds-icon nds-hgi-sorting-05 nds-sort-icon" aria-hidden="true"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </th>
+                      <th>الملف</th>
+                      <th>الأدوات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tb" class="nds-paged-content" data-filter-items="tr" style="--per-page: 5"></tbody>
+                </table>
+              </div>
+              <nav class="nds-pagination" data-auto-pagination="tb" aria-label="ترقيم الصفحات"></nav>
+            </section>
+            <section class="nds-content-section cp-add-page" id="addSection" hidden>
+              <p class="nds-note nds-block" data-status="error"><span class="nds-label">* معلومات إلزامية</span></p>
+              <form class="cp-form" id="addForm" autocomplete="off" novalidate>
+                <div class="cp-row2">
+                  <div class="nds-form-container cp-required">
+                    <div class="nds-form-header">
+                      <label for="add_title"><span class="nds-label">عنوان الملف</span></label>
+                    </div>
+                    <div class="nds-form-control"><input type="text" id="add_title" class="nds-input" /></div>
+                  </div>
+                  <div
+                    class="nds-form-container nds-file-upload"
+                    data-max-file-size="5242880"
+                    data-allowed-types="pdf,doc,docx,jpg,jpeg,png"
+                  >
+                    <div class="nds-form-header">
+                      <label for="add_file"
+                        ><span class="nds-label">الملف</span
+                        ><span class="nds-info"
+                          >الحجم الأقصى 10 ميغا، والصيغ المدعومة: PDF, DOC, DOCX, PNG, JPG, JPEG</span
+                        ></label
+                      >
+                    </div>
+                    <div class="nds-form-control">
+                      <input
+                        type="file"
+                        id="add_file"
+                        class="nds-file-input"
+                        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+                      />
+                      <div class="nds-form-action">
+                        <button type="button" class="nds-btn nds-neutral nds-md nds-browse-btn">
+                          <i class="hgi hgi-stroke hgi-folder-01" aria-hidden="true"></i
+                          ><span class="nds-label">استعراض الملفات</span></button
+                        ><button
+                          type="button"
+                          class="nds-btn nds-subtle nds-md nds-icon-only f-view"
+                          title="استعراض الملف"
+                          aria-label="استعراض الملف"
+                          hidden
+                        >
+                          <i class="hgi hgi-stroke hgi-eye" aria-hidden="true"></i></button
+                        ><button
+                          type="button"
+                          class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive f-rem"
+                          title="حذف الملف"
+                          aria-label="حذف الملف"
+                          hidden
+                        >
+                          <i class="hgi hgi-stroke hgi-delete-02" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="nds-file-list" aria-live="polite"></div>
+                    <div class="nds-ipv-image-card" hidden><img class="nds-ipv-thumbnail" alt="معاينة المرفق" /></div>
+                  </div>
+                </div>
+                <div
+                  class="nds-form-container nds-textarea"
+                  style="grid-column: 1/-1; flex: 0 0 100%; width: 100%; max-width: 100%"
+                >
+                  <div class="nds-form-header">
+                    <label for="add_desc"><span class="nds-label">وصف الملف</span></label>
+                  </div>
+                  <div class="nds-form-control">
+                    <textarea id="add_desc" class="nds-textarea" rows="4" style="width: 100%"></textarea>
+                  </div>
+                </div>
+                <div class="cp-form-actions nds-form-actions">
+                  <button type="submit" class="nds-btn nds-primary">
+                    <span class="nds-label">إضافة المعلومات</span></button
+                  ><button type="button" class="nds-btn nds-secondary-outline btn-cancel-action">
+                    <span class="nds-label">إلغاء الأمر</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+            <section class="nds-content-section cp-add-page" id="editSection" hidden>
+              <p class="nds-note nds-block" data-status="error"><span class="nds-label">* معلومات إلزامية</span></p>
+              <form class="cp-form" id="editForm" autocomplete="off" novalidate>
+                <div class="cp-row2">
+                  <div class="nds-form-container cp-required">
+                    <div class="nds-form-header">
+                      <label for="edit_title"><span class="nds-label">عنوان الملف</span></label>
+                    </div>
+                    <div class="nds-form-control"><input type="text" id="edit_title" class="nds-input" /></div>
+                  </div>
+                  <div
+                    class="nds-form-container nds-file-upload"
+                    data-max-file-size="5242880"
+                    data-allowed-types="pdf,doc,docx,jpg,jpeg,png"
+                  >
+                    <div class="nds-form-header">
+                      <label for="edit_file"
+                        ><span class="nds-label">الملف</span
+                        ><span class="nds-info"
+                          >الحجم الأقصى 10 ميغا، والصيغ المدعومة: PDF, DOC, DOCX, PNG, JPG, JPEG</span
+                        ></label
+                      >
+                    </div>
+                    <div class="nds-form-control">
+                      <input
+                        type="file"
+                        id="edit_file"
+                        class="nds-file-input"
+                        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+                      />
+                      <div class="nds-form-action">
+                        <button type="button" class="nds-btn nds-neutral nds-md nds-browse-btn">
+                          <i class="hgi hgi-stroke hgi-folder-01" aria-hidden="true"></i
+                          ><span class="nds-label">استعراض الملفات</span></button
+                        ><button
+                          type="button"
+                          class="nds-btn nds-subtle nds-md nds-icon-only f-view"
+                          title="استعراض الملف"
+                          aria-label="استعراض الملف"
+                          hidden
+                        >
+                          <i class="hgi hgi-stroke hgi-eye" aria-hidden="true"></i></button
+                        ><button
+                          type="button"
+                          class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive f-rem"
+                          title="حذف الملف"
+                          aria-label="حذف الملف"
+                          hidden
+                        >
+                          <i class="hgi hgi-stroke hgi-delete-02" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="nds-file-list" aria-live="polite"></div>
+                    <div class="nds-ipv-image-card" hidden><img class="nds-ipv-thumbnail" alt="معاينة المرفق" /></div>
+                  </div>
+                </div>
+                <div
+                  class="nds-form-container nds-textarea"
+                  style="grid-column: 1/-1; flex: 0 0 100%; width: 100%; max-width: 100%"
+                >
+                  <div class="nds-form-header">
+                    <label for="edit_desc"><span class="nds-label">وصف الملف</span></label>
+                  </div>
+                  <div class="nds-form-control">
+                    <textarea id="edit_desc" class="nds-textarea" rows="4" style="width: 100%"></textarea>
+                  </div>
+                </div>
+                <div class="cp-form-actions nds-form-actions">
+                  <button type="submit" class="nds-btn nds-primary">
+                    <span class="nds-label">حفظ التعديلات</span></button
+                  ><button type="button" class="nds-btn nds-secondary-outline btn-cancel-action">
+                    <span class="nds-label">إلغاء الأمر</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+            <section class="nds-content-section cp-view-page" id="detSection" hidden>
+              <div class="nds-block cp-view-details cp-view-main">
+                <dl
+                  class="nds-definition-list nds-divided nds-grid cp-view-dl"
+                  id="dl"
+                  style="--max-col: 2; --min-col: 1"
+                ></dl>
+              </div>
+
+              <div class="nds-accordion cp-view-log">
+                <div class="nds-accordion-item">
+                  <p class="nds-accordion-header">
+                    <button
+                      type="button"
+                      class="nds-btn nds-subtle nds-menu-btn nds-accordion-btn"
+                      aria-expanded="false"
+                      aria-controls="logBody"
+                    >
+                      <i class="hgi hgi-stroke hgi-clock-01" aria-hidden="true"></i
+                      ><span class="nds-accordion-title">سجل العمليات</span>
+                    </button>
+                  </p>
+                  <div class="nds-accordion-collapse" id="logBody">
+                    <div class="nds-accordion-content">
+                      <div class="nds-accordion-body">
+                        <table
+                          style="font-size: 13px"
+                          class="nds-table nds-compact text-center"
+                          border="1"
+                          cellspacing="0"
+                          cellpadding="0"
+                        >
+                          <tbody>
+                            <tr class="">
+                              <td width="25%">التاريخ</td>
+                              <td width="50%">العملية</td>
+                              <td width="25%">المستخدم</td>
+                            </tr>
+                            <tr>
+                              <td id="logDate">-</td>
+                              <td id="logOp">-</td>
+                              <td id="logUser">-</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <script src="../system-shell/cp-shell.js" data-part="footer"></script>
+        </div>
+      </div>
+    </main>
+
+    <div
+      id="modal-rep"
+      class="nds-modal nds-card nds-stroke nds-lg"
+      data-modal-static
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-rep-t"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="nds-card-header">
+        <span class="nds-featured-icon nds-circle"><i class="hgi hgi-stroke hgi-file-02" aria-hidden="true"></i></span
+        ><button type="button" class="nds-close nds-modal-close nds-btn nds-subtle" aria-label="إغلاق">
+          <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="nds-card-content">
+        <div class="nds-card-text"><span class="nds-card-title" id="modal-rep-t">التقارير</span></div>
+        <div class="cp-modal-body">
+          <p class="nds-note nds-block">
+            <span class="nds-label"
+              >ملاحظة : يمكنك تخصيص بحثك بكتابة الحقول أو بعضها كما يمكنك عرض جميع النتائج في حالة الحقول فارغة</span
+            >
+          </p>
+          <form class="nds-form cp-form" id="repForm" autocomplete="off" onsubmit="return false">
+            <div class="cp-row2">
+              <div class="nds-form-container nds-date-picker" data-format="YYYY-MM-DD">
+                <div class="nds-form-header">
+                  <label for="r_from"><span class="nds-label">تاريخ الاضافة من</span></label>
+                </div>
+                <div class="nds-form-control">
+                  <div class="nds-form-action">
+                    <button type="button" class="nds-btn nds-subtle nds-md date-picker-toggle" aria-label="فتح التقويم">
+                      <i class="nds-icon nds-hgi-calendar-03" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    id="r_from"
+                    class="nds-input nds-date-input"
+                    placeholder="YYYY-MM-DD"
+                    data-lang="ar"
+                    data-year-before="5"
+                    data-year-after="1"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+              <div class="nds-form-container nds-date-picker" data-format="YYYY-MM-DD">
+                <div class="nds-form-header">
+                  <label for="r_to"><span class="nds-label">تاريخ الاضافة إلى</span></label>
+                </div>
+                <div class="nds-form-control">
+                  <div class="nds-form-action">
+                    <button type="button" class="nds-btn nds-subtle nds-md date-picker-toggle" aria-label="فتح التقويم">
+                      <i class="nds-icon nds-hgi-calendar-03" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    id="r_to"
+                    class="nds-input nds-date-input"
+                    placeholder="YYYY-MM-DD"
+                    data-lang="ar"
+                    data-year-before="5"
+                    data-year-after="1"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="cp-row2">
+              <div class="nds-form-container">
+                <div class="nds-form-header">
+                  <label for="r_title"><span class="nds-label">عنوان الملف</span></label>
+                </div>
+                <div class="nds-form-control">
+                  <input type="text" id="r_title" class="nds-input" placeholder="عنوان الملف" />
+                </div>
+              </div>
+              <div class="nds-form-container">
+                <div class="nds-form-header">
+                  <label for="r_desc"><span class="nds-label">وصف الملف</span></label>
+                </div>
+                <div class="nds-form-control">
+                  <input type="text" id="r_desc" class="nds-input" placeholder="وصف الملف" />
+                </div>
+              </div>
+            </div>
+            <div class="cp-row2">
+              <div class="nds-form-container">
+                <div class="nds-form-header">
+                  <label for="r_user"><span class="nds-label">المستخدم</span></label>
+                </div>
+                <div class="nds-form-control">
+                  <input type="text" id="r_user" class="nds-input" placeholder="المستخدم" />
+                </div>
+              </div>
+            </div>
+            <div class="cp-form-actions">
+              <button type="button" class="nds-btn nds-destructive nds-secondary-outline nds-lead-icon" id="rClear">
+                <i class="hgi hgi-stroke hgi-cancel-circle" aria-hidden="true"></i
+                ><span class="nds-label">تنظيف الحقول</span></button
+              ><button type="button" class="nds-btn nds-secondary-outline nds-lead-icon" id="rCsv">
+                <i class="hgi hgi-stroke hgi-download-01" aria-hidden="true"></i
+                ><span class="nds-label">عرض التقرير Excel</span></button
+              ><button type="button" class="nds-btn nds-primary nds-lead-icon" id="rPdf">
+                <i class="hgi hgi-stroke hgi-pdf-01" aria-hidden="true"></i
+                ><span class="nds-label">عرض التقرير PDF</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="nds-card-actions">
+        <button type="button" class="nds-btn nds-secondary-outline" data-modal-close>
+          <span class="nds-label">إلغاء الأمر</span>
+        </button>
+      </div>
+    </div>
+    <script src="../system-shell/nds-select-bridge.js"></script>
+    <script src="../system-shell/nds-alerts.js"></script>
+    <script defer src="../assets/js/nds-main.min.js"></script>
+    <script src="../assets/js/vendor/qrcode.js"></script>
+    <script src="../assets/js/pages/file-center-2.js"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.qa-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs, 8px);
+  margin-block: var(--spacing-md, 12px);
+}
+#modal-rep .nds-card-actions,
+#modal-status .nds-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* جعل حقل الإجراء في نافذة حالة الالتزام بنفس عرض حقل الملاحظات كامل */
+#statusForm .qa-full-field,
+#statusForm .qa-full-field .nds-form-control,
+#statusForm .qa-full-field .nds-input,
+#statusForm .qa-full-field select,
+#statusForm .qa-full-field .nds-select-trigger,
+#statusForm .qa-full-field .nds-dropdown {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* مطابقة أسلوب أيقونات التفاصيل في المرجع */
+
+#auditDetailsSection .cp-view-details:first-child,
+#auditDetailsSection .nds-accordion:first-of-type,
+#auditDetailsSection .nds-accordion:first-of-type .nds-accordion-item {
+  border-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.cp-table-wrap,
+#auditTable,
+#auditTable th,
+#auditTable td,
+#auditTableBody,
+#auditTableBody tr,
+#auditTableBody td,
+#auditTableBody .nds-label,
+#auditTableBody .nds-tag {
+  transition: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+#auditTable [class*='skeleton'],
+#auditTable [class*='loading'],
+#auditTable [data-loading] {
+  animation: none !important;
+  background: transparent !important;
+}

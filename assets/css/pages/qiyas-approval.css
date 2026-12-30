@@ -1,0 +1,59 @@
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.qa-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs, 8px);
+  margin-block: var(--spacing-md, 12px);
+}
+#modal-rep .nds-card-actions,
+#modal-approve .nds-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* جعل حقل الإجراء في نافذة الاعتماد بنفس عرض حقل الملاحظات كامل */
+#approveForm .qa-full-field,
+#approveForm .qa-full-field .nds-form-control,
+#approveForm .qa-full-field .nds-input,
+#approveForm .qa-full-field select,
+#approveForm .qa-full-field .nds-select-trigger,
+#approveForm .qa-full-field .nds-dropdown {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* مطابقة أسلوب أيقونات التفاصيل في المرجع */
+
+#approvalDetailsSection .cp-view-details:first-child,
+#approvalDetailsSection .nds-accordion:first-of-type,
+#approvalDetailsSection .nds-accordion:first-of-type .nds-accordion-item {
+  border-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.cp-table-wrap,
+#approvalTable,
+#approvalTable th,
+#approvalTable td,
+#approvalTableBody,
+#approvalTableBody tr,
+#approvalTableBody td,
+#approvalTableBody .nds-label,
+#approvalTableBody .nds-tag {
+  transition: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+#approvalTable [class*='skeleton'],
+#approvalTable [class*='loading'],
+#approvalTable [data-loading] {
+  animation: none !important;
+  background: transparent !important;
+}

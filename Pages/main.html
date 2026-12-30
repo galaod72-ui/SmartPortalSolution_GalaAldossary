@@ -1,0 +1,446 @@
+<!-- Page Updated by Gala Aldossary - 0506502736 -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="format-detection" content="telephone=no" />
+    <title>بوابة الحلول الذكية — أمانة العاصمة المقدسة</title>
+    <link rel="stylesheet" href="../system-shell/cp-dark-nav.css" />
+    <style>
+      /* Page Head*/
+      .stats-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: var(--spacing-md, 16px);
+        margin-bottom: var(--spacing-lg, 24px);
+      }
+    </style>
+
+    <!-- NDS Files-->
+    <link rel="stylesheet" href="../assets/css/nds.critical.min.css" data-nds-defer />
+    <link rel="stylesheet" href="../assets/css/nds-main.min.css" data-nds-defer="main" />
+    <link rel="stylesheet" href="../assets/css/nds-icons.min.css" />
+    <link rel="stylesheet" href="../assets/css/hgi-rounded-stroke-min.css" />
+    <link rel="preload" href="../system-shell/logo-white.webp" as="image" fetchpriority="high" />
+
+    <!-- NDS (IBM Plex Sans Arabic)  -->
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSansArabic-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="../assets/fonts/IBMPlexSansArabic-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSansArabic-SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="../assets/fonts/IBMPlexSansArabic-Bold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="preload" href="../assets/js/nds-main.min.js" as="script" />
+    <link rel="preload" href="../assets/js/nds-delegated.min.js" as="script" />
+    <link rel="preload" href="../assets/js/nds-extras.min.js" as="script" />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-Regular-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-Medium-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-SemiBold-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="../assets/fonts/IBMPlexSans-Bold-Latin1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../system-shell/system-shell.css?v=4" />
+    <link rel="stylesheet" href="../system-shell/cp-components.css" />
+
+    <script src="../assets/js/pages/main.js"></script>
+    <link rel="stylesheet" href="../system-shell/cp-media.css" />
+    <script src="../system-shell/cp-ui.js"></script>
+  </head>
+
+  <body class="nds-full-width cp-shell">
+    <a class="nds-skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+
+    <main>
+      <div class="nds-content-layout nds-wSideMenu cp-layout">
+        <!--  Shared Sidebar -->
+        <aside class="nds-sidemenu" id="appSidebar" aria-label="القائمة الجانبية" data-active="main.html"></aside>
+        <script src="../assets/js/components/sidebar.js"></script>
+
+        <div class="nds-content" id="main-content">
+          <!-- Shared TopBar-->
+          <script src="../system-shell/cp-shell.js" data-part="topbar"></script>
+
+          <!-- ===== Main Content ===== -->
+          <div class="cp-page">
+            <!-- nds-content-section nds-brand cp-page-head cp-home-head - Welcome Banner -->
+            <section class="nds-content-section nds-brand cp-page-head cp-home-head">
+              <div class="nds-section-wrapper">
+                <div class="nds-section-head">
+                  <h1 class="nds-section-title">أهلاً بك، غلا الدوسري</h1>
+                  <p class="nds-section-description nds-full">
+                    بوابة رقمية تهدف إلى تنظيم وتسهيل إحصائيات وعرض بيانات بوابة الحلول الذكية والتطبيق الرقمي، وفق
+                    الإجراءات المعتمَدة.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Statics Area -->
+            <section id="statsSection" class="nds-content-section">
+              <div class="nds-section-body">
+                <div class="nds-tabs nds-content-switcher" id="statsSwitcher">
+                  <div class="stats-header-row">
+                    <h2 class="nds-section-title" id="dynamicStatsTitle">إحصائيات بوابة الحلول الذكية</h2>
+                    <div class="nds-tab-list" role="tablist" aria-label="إحصائيات المنظومة">
+                      <button
+                        type="button"
+                        class="nds-btn nds-secondary nds-tab active"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="panel-portal-stats"
+                        id="tab-portal-stats"
+                        data-title="إحصائيات بوابة الحلول الذكية"
+                        tabindex="0"
+                      >
+                        <span class="nds-label">إحصائيات البوابة</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="nds-btn nds-secondary nds-tab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-app-stats"
+                        id="tab-app-stats"
+                        data-title="إحصائيات التطبيق الرقمي"
+                        tabindex="-1"
+                      >
+                        <span class="nds-label">إحصائيات التطبيق</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="nds-tab-content">
+                    <!-- Gate Statics -->
+                    <div
+                      class="nds-tab-panel active"
+                      role="tabpanel"
+                      id="panel-portal-stats"
+                      aria-labelledby="tab-portal-stats"
+                      tabindex="0"
+                    >
+                      <div class="nds-block">
+                        <div class="nds-grid" style="--min-col: 1; --max-col: 4">
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-chart-evaluation" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span
+                                  class="nds-card-number nds-counter-value nds-number-format nds-md"
+                                  data-target="5000"
+                                  >5000</span
+                                >
+                                <p class="nds-card-description">تقييم الخدمات</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-news-01" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">جميع الأخبار</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-archive-02" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">جميع المشاريع</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-party" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">جميع الفعاليات</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-link-01" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">زيارات الروابط</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-power-service" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">الخدمات الإلكترونية</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-accident" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">السيارات التالفة</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-complaint" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">استفسارات وشكاوي</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      class="nds-tab-panel"
+                      role="tabpanel"
+                      id="panel-app-stats"
+                      aria-labelledby="tab-app-stats"
+                      aria-hidden="true"
+                      tabindex="-1"
+                      hidden
+                    >
+                      <div class="nds-block">
+                        <div class="nds-grid" style="--min-col: 1; --max-col: 4">
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-user-group" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span
+                                  class="nds-card-number nds-counter-value nds-number-format nds-md"
+                                  data-target="1000"
+                                  >1000</span
+                                >
+                                <p class="nds-card-description">المستخدمون</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-file-upload" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">طلبات التعريف</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-door-01" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">طلبات الإجازات</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-airplane-02" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">طلبات الإنتدابات</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-smart-phone-02" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">الأجهزة الموثقة</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-apple" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">نظام أبل</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="nds-card nds-shadow nds-statistic" style="--card-width: 100%">
+                            <div class="nds-card-header">
+                              <div class="nds-card-featured-icon">
+                                <span class="nds-featured-icon nds-circle nds-xl"
+                                  ><i class="hgi hgi-stroke hgi-android" aria-hidden="true"></i
+                                ></span>
+                              </div>
+                            </div>
+                            <div class="nds-card-content">
+                              <div class="nds-card-text">
+                                <span class="nds-card-number nds-counter-value nds-number-format nds-md" data-target="0"
+                                  >0</span
+                                >
+                                <p class="nds-card-description">نظام أندرويد</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ===== Footer ===== -->
+          <script src="../system-shell/cp-shell.js" data-part="footer"></script>
+        </div>
+      </div>
+    </main>
+
+    <script src="../assets/js/pages/main-2.js"></script>
+    <script defer src="../assets/js/nds-main.min.js"></script>
+  </body>
+</html>

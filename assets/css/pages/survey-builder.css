@@ -1,0 +1,208 @@
+html[data-theme~='dark'] :where(.nds-main-nav .nds-brand.nds-oncolor :is(img, svg)) {
+  filter: brightness(0) invert(1);
+}
+html {
+  background-color: var(--background-body, #f9fafb);
+}
+html[data-theme~='dark'] {
+  background-color: var(--background-body, #111927);
+}
+:where(.nds-topbar) {
+  background-color: var(--background-topbar, #f3f4f6);
+}
+html[data-theme~='dark'] :where(.nds-topbar) {
+  background-color: var(--background-topbar, #111927);
+}
+:where(.nds-main-nav) {
+  background-color: var(--background-nav, #fff);
+}
+html[data-theme~='dark'] :where(.nds-main-nav) {
+  background-color: var(--background-nav, #1f2a37);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  overflow-anchor: none;
+}
+html :where(header) {
+  display: contents;
+}
+html :where(.nds-topbar) {
+  height: 40px;
+}
+html :where(.nds-main-nav) {
+  height: var(--nds-nav-height, 72px);
+}
+:where(.nds-topbar > *, .nds-main-nav > *, .nds-content-layout, .nds-footer) {
+  visibility: hidden;
+}
+html[data-nds-loaded] :where(.nds-topbar > *, .nds-main-nav > *, .nds-content-layout, .nds-footer),
+html.cp-ready :where(.nds-content-layout, .nds-footer) {
+  visibility: visible;
+}
+html:not([data-nds-loaded]) main {
+  overflow-x: clip;
+}
+.nds-skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+:root {
+  --nds-icons-opacity: 0;
+}
+:is(.nds-hidden, [hidden], [data-state~='hidden'], [data-filtered]) {
+  display: none !important;
+}
+
+/* ضمان ظهور الجدول وعدم تعليقه على حالة Skeleton */
+#surveysTable,
+#surveysTableBody,
+#surveysTableBody tr:not([hidden]):not(.nds-sub),
+#surveysTableBody td {
+  visibility: visible !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+#surveysTableBody tr.nds-sub:not([hidden]) {
+  display: table-row !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#surveysTableBody tr.nds-sub[hidden] {
+  display: none !important;
+}
+#surveysTableBody .nds-skeleton,
+#surveysTableBody [data-skeleton] {
+  display: none !important;
+}
+#kpis {
+  padding-top: 4px;
+}
+
+/* منع تكرار أيقونات التاريخ داخل حقول NDS */
+#modal-rep .nds-date input[type='date']::-webkit-calendar-picker-indicator,
+#modal-rep .nds-date input[type='date']::-webkit-inner-spin-button,
+#modal-rep .nds-date input[type='date']::-webkit-clear-button {
+  display: none;
+  -webkit-appearance: none;
+}
+#modal-rep .nds-date .nds-form-control > .nds-icon:first-child {
+  display: none;
+}
+
+/* توحيد مقاس حقول NDS وشبكة النموذج */
+.cp-form [data-form-step],
+.cp-form .cp-form-section {
+  grid-column: 1 / -1;
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+}
+.cp-form [data-form-step]:not([hidden]) {
+  display: flex;
+}
+.cp-form .nds-form-grid > * {
+  min-width: 0;
+}
+.cp-form input.nds-input,
+.cp-form select.nds-input,
+.cp-form .nds-date .nds-form-control,
+.cp-form .cp-select-wrap,
+.cp-form .cp-select-trigger {
+  width: 100% !important;
+  min-height: 40px;
+  height: 40px;
+  box-sizing: border-box;
+}
+.cp-form textarea.nds-textarea {
+  width: 100% !important;
+  min-height: 76px;
+  line-height: 1.5;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+/* معالج الإضافة / التعديل مع عمود التقدم الجانبي */
+:where(.cp-wizard) > .nds-section-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  gap: var(--spacing-3xl, 32px);
+  align-items: start;
+}
+:where(.cp-wizard) .nds-sideinfo {
+  position: sticky;
+  top: var(--spacing-6xl, 80px);
+}
+@media (max-width: 1024px) {
+  :where(.cp-wizard) > .nds-section-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.cp-wizard) .nds-sideinfo {
+    position: static;
+    order: -1;
+  }
+}
+
+/* بطاقات الأقسام والأسئلة في منشئ الاستبيان */
+.sb-section-card {
+  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.12));
+  border-radius: var(--radius-md, 10px);
+  padding: var(--spacing-lg, 16px);
+  background: var(--background-surface, #fff);
+  margin-bottom: var(--spacing-lg, 16px);
+}
+.sb-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: var(--spacing-md, 12px);
+  padding-bottom: var(--spacing-sm, 8px);
+  border-bottom: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.08));
+}
+.sb-question-card {
+  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.1));
+  border-radius: var(--radius-sm, 8px);
+  padding: var(--spacing-md, 12px);
+  background: var(--background-body, #f9fafb);
+  margin-top: var(--spacing-md, 12px);
+}
+.sb-options-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.sb-option-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs, 8px);
+  margin-bottom: var(--spacing-lg, 16px);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#modal-rep .nds-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}

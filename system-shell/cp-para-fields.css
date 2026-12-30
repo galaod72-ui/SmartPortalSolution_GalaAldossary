@@ -1,0 +1,36 @@
+@media (min-width: 768px) {
+  #div_add_para,
+  #div_edit_para {
+    grid-column: span 1;
+  }
+}
+.cp-rep-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--background-body, #f9fafb);
+  border: 1px solid #e5e7eb;
+  font-size: 13px;
+}
+.cp-rep-step-badge {
+  font-weight: 600;
+  color: #14573a;
+}
+.cp-rep-step-panel[hidden] {
+  display: none !important;
+}
+#modal-rep .nds-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cp-rep-step-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

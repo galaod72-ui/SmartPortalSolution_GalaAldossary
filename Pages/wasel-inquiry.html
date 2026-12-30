@@ -1,0 +1,323 @@
+<!-- Page Updated by Gala Aldossary - 0506502736 -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>الاستعلام عن العنوان الوطني | بوابة الحلول الذكية</title>
+    <link rel="stylesheet" href="../system-shell/cp-first-paint.css" />
+    <link rel="stylesheet" href="../assets/css/nds.critical.min.css" data-nds-defer />
+    <link rel="stylesheet" href="../assets/css/nds-main.min.css" data-nds-defer="main" />
+    <link rel="stylesheet" href="../assets/css/nds-icons.min.css" />
+    <link rel="stylesheet" href="../assets/css/hgi-rounded-stroke-min.css" />
+    <link rel="preload" href="../system-shell/logo-white.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="../assets/js/nds-main.min.js" as="script" />
+    <link rel="preload" href="../assets/js/nds-delegated.min.js" as="script" />
+    <link rel="preload" href="../assets/js/nds-extras.min.js" as="script" />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-Regular-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-Medium-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/IBMPlexSans-SemiBold-Latin1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="../assets/fonts/IBMPlexSans-Bold-Latin1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../system-shell/system-shell.css?v=4" />
+    <link rel="stylesheet" href="../system-shell/cp-components.css" />
+    <script src="../system-shell/cp-theme-boot.js"></script>
+    <link rel="stylesheet" href="../assets/css/pages/wasel-inquiry.css" />
+    <link rel="stylesheet" href="../system-shell/cp-media.css" />
+    <script src="../system-shell/cp-ui.js"></script>
+  </head>
+
+  <body class="nds-full-width cp-shell">
+    <a class="nds-skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+
+    <main>
+      <div class="nds-content-layout nds-wSideMenu cp-layout">
+        <aside
+          class="nds-sidemenu"
+          id="appSidebar"
+          aria-label="القائمة الجانبية"
+          data-active="wasel-inquiry.html"
+        ></aside>
+        <script src="../assets/js/components/sidebar.js"></script>
+
+        <div class="nds-content" id="main-content">
+          <script src="../system-shell/cp-shell.js" data-part="topbar"></script>
+
+          <div class="cp-page">
+            <section class="nds-content-section cp-page-head">
+              <nav class="nds-breadcrumb-nav" aria-label="مسار التنقل">
+                <ol class="nds-breadcrumb" id="pageBreadcrumb">
+                  <li><a href="main.html">الرئيسية</a></li>
+                  <li class="nds-truncate" aria-current="page">الاستعلام عن العنوان الوطني</li>
+                </ol>
+              </nav>
+              <div class="nds-section-wrapper">
+                <div class="nds-section-head">
+                  <div class="nds-section-action nds-minimal nds-rowView" id="actionsBar">
+                    <button
+                      type="button"
+                      id="btnPrintResult"
+                      class="nds-btn nds-secondary-outline nds-lead-icon"
+                      hidden
+                    >
+                      <i class="hgi hgi-stroke hgi-printer" aria-hidden="true"></i>
+                      <span class="nds-label">طباعة</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="btnOpenInquiry"
+                      class="nds-btn nds-primary nds-lead-icon"
+                      data-modal-target="modal-wasel"
+                    >
+                      <i class="hgi hgi-stroke hgi-search-01" aria-hidden="true"></i>
+                      <span class="nds-label">استعلام جديد</span>
+                    </button>
+                  </div>
+
+                  <h1 class="nds-section-title" id="pageHeaderTitle">الاستعلام عن العنوان الوطني</h1>
+                  <p class="nds-section-description" id="pageSubtitle">
+                    التحقق من بيانات العنوان الوطني (واصل) عبر رقم الهوية أو السجل التجاري
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <hr class="nds-divider" />
+
+            <!-- حالة الانتظار قبل ظهور النتيجة -->
+            <section class="nds-content-section" id="waselEmptySection">
+              <div class="nds-card nds-stroke nds-center" style="--card-width: 100%">
+                <div class="nds-card-header">
+                  <div class="nds-card-featured-icon">
+                    <span class="nds-featured-icon nds-circle nds-xl">
+                      <i class="hgi hgi-stroke hgi-location-01" aria-hidden="true"></i>
+                    </span>
+                  </div>
+                </div>
+                <div class="nds-card-content">
+                  <div class="nds-card-text">
+                    <span class="nds-card-title">بانتظار إتمام الاستعلام</span>
+                    <p class="nds-card-description">
+                      استخدم
+                      <button type="button" class="nds-btn nds-link wi-inline-btn" id="btnInlineInquiry">
+                        <span class="nds-label">الاستعلام عن العنوان الوطني</span>
+                      </button>
+                      لإدخال رقم الهوية أو السجل التجاري وعرض تفاصيل العنوان الوطني.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- نتيجة الاستعلام بأسلوب عرض التفاصيل المعتمد في NDS -->
+            <section class="nds-content-section cp-view-page" id="waselResultSection" hidden>
+              <div class="nds-toolbar">
+                <div class="nds-bar-row">
+                  <div class="nds-bar-start">
+                    <span class="nds-bar-text" id="resultSourceText">نتيجة الاستعلام</span>
+                  </div>
+                  <div class="nds-bar-end">
+                    <span class="nds-tag nds-sm" data-status="success" id="resultBadge"
+                      ><span class="nds-label">تم التحقق</span></span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="nds-accordion cp-view-details">
+                <div class="nds-accordion-item">
+                  <h2 class="nds-accordion-header">
+                    <button
+                      type="button"
+                      class="nds-btn nds-subtle nds-menu-btn nds-accordion-btn"
+                      id="cpMainToggle"
+                      aria-expanded="true"
+                      data-state="open"
+                      aria-controls="cpMainContent"
+                    >
+                      <i class="hgi hgi-stroke hgi-information-circle" aria-hidden="true"></i>
+                      <span class="nds-accordion-title">البيانات الأساسية</span>
+                    </button>
+                  </h2>
+                  <div class="nds-accordion-collapse" id="cpMainContent" data-state="open">
+                    <div class="nds-accordion-content">
+                      <div class="nds-accordion-body">
+                        <dl
+                          class="nds-definition-list nds-divided nds-grid cp-view-dl"
+                          style="--max-col: 2; --min-col: 1"
+                          id="resultDl"
+                        ></dl>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="nds-accordion cp-view-log">
+                <div class="nds-accordion-item">
+                  <h2 class="nds-accordion-header">
+                    <button
+                      type="button"
+                      class="nds-btn nds-subtle nds-menu-btn nds-accordion-btn"
+                      id="waselLogToggle"
+                      aria-expanded="false"
+                      aria-controls="waselLogContent"
+                    >
+                      <i class="hgi hgi-stroke hgi-clock-01" aria-hidden="true"></i>
+                      <span class="nds-accordion-title">سجل الاستعلام</span>
+                    </button>
+                  </h2>
+                  <div class="nds-accordion-collapse" id="waselLogContent">
+                    <div class="nds-accordion-content">
+                      <div class="nds-accordion-body">
+                        <table class="nds-table nds-compact text-center" style="font-size: 13px">
+                          <thead>
+                            <tr>
+                              <th width="25%">التاريخ</th>
+                              <th width="50%">العملية</th>
+                              <th width="25%">المستخدم</th>
+                            </tr>
+                          </thead>
+                          <tbody id="inquiryLogBody"></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <script src="../system-shell/cp-shell.js" data-part="footer"></script>
+        </div>
+      </div>
+    </main>
+
+    <!-- نافذة الاستعلام عن العنوان الوطني (حقول NDS المعتمدة) -->
+    <div
+      id="modal-wasel"
+      class="nds-modal nds-card nds-stroke nds-lg"
+      data-modal-static
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-wasel-title"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="nds-card-header">
+        <span class="nds-featured-icon nds-circle">
+          <i class="hgi hgi-stroke hgi-location-01" aria-hidden="true"></i>
+        </span>
+        <button type="button" class="nds-close nds-modal-close nds-btn nds-subtle" aria-label="إغلاق">
+          <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="nds-card-content">
+        <div class="nds-card-text">
+          <span class="nds-card-title" id="modal-wasel-title">الاستعلام عن العنوان الوطني</span>
+          <p class="nds-card-description">يمكنك التحقق من العنوان الوطني عبر رقم الهوية أو السجل التجاري.</p>
+        </div>
+
+        <div class="cp-modal-body">
+          <form class="cp-form" id="waselForm" autocomplete="off" novalidate onsubmit="return false;">
+            <div class="nds-grid" style="--max-col: 1; --min-col: 1">
+              <div class="nds-form-container">
+                <div class="nds-form-header">
+                  <label for="nidInput"><span class="nds-label">رقم الهوية</span></label>
+                </div>
+                <div class="nds-form-control">
+                  <input
+                    type="text"
+                    id="nidInput"
+                    class="nds-input num"
+                    dir="ltr"
+                    inputmode="numeric"
+                    maxlength="10"
+                    placeholder="1XXXXXXXXX أو 2XXXXXXXXX"
+                  />
+                </div>
+                <p class="wi-verify-hint">الاستعلام برقم الهوية أو الإقامة أو السجل التجاري يبدأ بالرقم 7</p>
+                <div class="wi-verify-action">
+                  <button type="button" id="btnVerifyNid" class="nds-btn nds-primary nds-md">
+                    <span class="nds-label">تحقق</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="nds-form-container">
+                <div class="nds-form-header">
+                  <label for="crInput"><span class="nds-label">السجل التجاري</span></label>
+                </div>
+                <div class="nds-form-control">
+                  <input
+                    type="text"
+                    id="crInput"
+                    class="nds-input num"
+                    dir="ltr"
+                    inputmode="numeric"
+                    maxlength="10"
+                    placeholder="7XXXXXXXXX"
+                  />
+                </div>
+                <p class="wi-verify-hint">الاستعلام عبر الغرفة التجارية</p>
+                <div class="wi-verify-action">
+                  <button type="button" id="btnVerifyCr" class="nds-btn nds-primary nds-md">
+                    <span class="nds-label">تحقق</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cp-form-actions">
+              <button
+                type="reset"
+                class="nds-btn nds-destructive nds-secondary-outline nds-lead-icon"
+                id="btnClearWasel"
+              >
+                <i class="hgi hgi-stroke hgi-cancel-circle" aria-hidden="true"></i>
+                <span class="nds-label">تنظيف الحقول</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="nds-card-actions">
+        <button type="button" class="nds-btn nds-secondary-outline" data-modal-close>
+          <span class="nds-label">إلغاء الأمر</span>
+        </button>
+      </div>
+    </div>
+
+    <script src="../system-shell/cp-hijri.js"></script>
+    <script src="../system-shell/nds-select-bridge.js"></script>
+    <script>
+      cpEnhanceSelects(document);
+    </script>
+    <script src="../system-shell/nds-alerts.js"></script>
+    <script defer src="../assets/js/nds-main.min.js"></script>
+
+    <script src="../assets/js/pages/wasel-inquiry.js"></script>
+  </body>
+</html>

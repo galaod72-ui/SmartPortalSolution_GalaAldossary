@@ -1,0 +1,24 @@
+/* تخطيط نماذج الإضافة والتعديل (صفحة واحدة) */
+.cp-form .cp-form-section {
+  grid-column: 1/-1;
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+}
+.cp-form .nds-form-grid > * {
+  min-width: 0;
+}
+.cp-form .nds-file-upload .nds-note {
+  margin: 0 0 var(--spacing-2xs, 2px);
+  line-height: 1.35;
+}
+
+/* صور موحدة بنفس أسلوب صفحة الأخبار */
+.cp-news-thumb {
+  width: 56px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  cursor: pointer;
+}

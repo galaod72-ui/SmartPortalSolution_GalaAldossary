@@ -1,0 +1,23 @@
+/* عرض الصور في التفاصيل والنماذج (المرجع: سلايدر التطبيق) */
+main .nds-ipv-image-card {
+  display: inline-flex;
+  max-width: 100%;
+  width: auto;
+  padding: 4px;
+  vertical-align: top;
+}
+main .nds-ipv-image-card[hidden] {
+  display: none !important;
+}
+main .nds-ipv-image-card .nds-ipv-thumbnail {
+  display: block;
+  width: 112px !important;
+  height: 76px !important;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md, 6px);
+  cursor: zoom-in;
+}
+
+/* صفحة التفاصيل: البيانات الأساسية ظاهرة مباشرة، ثم الأقسام الإضافية */
+.cp-view-main { margin-block-end: var(--spacing-xl, 24px); }

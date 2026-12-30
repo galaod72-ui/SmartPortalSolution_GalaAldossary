@@ -1,0 +1,45 @@
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.qa-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs, 8px);
+  margin-block: var(--spacing-md, 12px);
+}
+#modal-rep .nds-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#balootDetailsSection .cp-view-details:first-child,
+#balootDetailsSection .nds-accordion:first-of-type,
+#balootDetailsSection .nds-accordion:first-of-type .nds-accordion-item {
+  border-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.cp-table-wrap,
+#balootTable,
+#balootTable th,
+#balootTable td,
+#balootTableBody,
+#balootTableBody tr,
+#balootTableBody td,
+#balootTableBody .nds-label,
+#balootTableBody .nds-tag {
+  transition: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+#balootTable [class*='skeleton'],
+#balootTable [class*='loading'],
+#balootTable [data-loading] {
+  animation: none !important;
+  background: transparent !important;
+}

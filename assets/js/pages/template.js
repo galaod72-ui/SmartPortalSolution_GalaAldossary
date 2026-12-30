@@ -1,0 +1,25 @@
+(function () {
+  var v;
+  try {
+    v = localStorage.getItem('nds-theme');
+  } catch (e) {}
+  if (v) {
+    var d = document.documentElement;
+    var t = ((d.getAttribute('data-theme') || '') + ' ' + v).split(/\s+/).filter(function (x, i, a) {
+      return x && a.indexOf(x) === i;
+    });
+    d.setAttribute('data-theme', t.join(' '));
+  }
+})();
+(function () {
+  document.querySelectorAll('link[rel="preload"][data-nds-defer]').forEach(function (p) {
+    var l = document.createElement('link');
+    for (var i = 0; i < p.attributes.length; i++) {
+      var a = p.attributes[i];
+      if (a.name !== 'rel' && a.name !== 'as') l.setAttribute(a.name, a.value);
+    }
+    l.rel = 'stylesheet';
+    p.removeAttribute('data-nds-defer');
+    document.head.appendChild(l);
+  });
+})();

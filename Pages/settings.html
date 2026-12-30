@@ -1,0 +1,466 @@
+<!-- Page Updated by Gala Aldossary - 0506502736 -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Page Header -->
+    <title>إعدادات الموقع | NDS</title>
+
+    <link rel="stylesheet" href="../assets/css/pages/settings.css" />
+
+    <link rel="stylesheet" href="../assets/css/nds.critical.min.css" data-nds-defer />
+    <link rel="stylesheet" href="../assets/css/nds-main.min.css" data-nds-defer="main" />
+    <link rel="stylesheet" href="../assets/css/nds-icons.min.css" />
+    <link rel="stylesheet" href="../assets/css/hgi-rounded-stroke-min.css" />
+    <link rel="preload" href="../system-shell/logo-white.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="../assets/js/nds-main.min.js" as="script" />
+    <link rel="preload" href="../assets/js/nds-delegated.min.js" as="script" />
+    <link rel="preload" href="../assets/js/nds-extras.min.js" as="script" />
+    <link rel="stylesheet" href="../system-shell/system-shell.css?v=4" />
+    <link rel="stylesheet" href="../system-shell/cp-components.css" />
+
+    <script src="../system-shell/cp-theme-boot.js"></script>
+    <script src="../system-shell/cp-utils.js"></script>
+    <link rel="stylesheet" href="../system-shell/cp-media.css" />
+    <script src="../system-shell/cp-ui.js"></script>
+  </head>
+
+  <body class="nds-full-width cp-shell">
+    <a class="nds-skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+
+    <main>
+      <div class="nds-content-layout nds-wSideMenu cp-layout">
+        <!-- Sidebar-->
+        <aside class="nds-sidemenu" id="appSidebar" aria-label="القائمة الجانبية" data-active="settings.html"></aside>
+        <script src="../assets/js/components/sidebar.js"></script>
+
+        <div class="nds-content" id="main-content">
+          <!-- ===== Topbar ===== -->
+          <script src="../system-shell/cp-shell.js" data-part="topbar"></script>
+
+          <!-- =====  Page Content ===== -->
+          <div class="cp-page">
+            <section class="nds-content-section cp-page-head">
+              <nav class="nds-breadcrumb-nav" aria-label="مسار التنقل">
+                <ol class="nds-breadcrumb" id="pageBreadcrumb">
+                  <li><a href="main.html">الرئيسية</a></li>
+                  <li class="nds-truncate" aria-current="page">إعدادات الموقع</li>
+                </ol>
+              </nav>
+              <div class="nds-section-wrapper">
+                <div class="nds-section-head">
+                  <div class="nds-section-action nds-minimal nds-rowView" id="topActionsGroup">
+                    <button type="button" id="btnGoToEdit" class="nds-btn nds-primary nds-lead-icon">
+                      <i class="hgi hgi-stroke hgi-edit-02" aria-hidden="true"></i>
+                      <span class="nds-label">تعديل الإعدادات</span>
+                    </button>
+                  </div>
+                  <div class="nds-section-action nds-minimal nds-rowView" id="actionsDetails" hidden></div>
+                  <h1 class="nds-section-title" id="pageHeaderTitle">إعدادات الموقع</h1>
+                  <p class="nds-section-description" id="pageSubtitle">عرض إعدادات الموقع الأساسية وخيارات البوابة</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 1. Settings View Section -->
+            <section class="nds-content-section" id="settingsViewSection">
+              <!-- Settings Summary-->
+              <div class="nds-block cp-view-details cp-view-main">
+                <dl class="nds-definition-list nds-divided nds-grid cp-view-dl" style="--max-col: 2; --min-col: 1">
+                  <div class="nds-definition-item">
+                    <dt>
+                      <i class="hgi hgi-stroke hgi-status" aria-hidden="true"></i
+                      ><span class="nds-label">حالة الموقع</span>
+                    </dt>
+                    <dd id="viewSiteStatus">-</dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt>
+                      <i class="hgi hgi-stroke hgi-user" aria-hidden="true"></i
+                      ><span class="nds-label">اسم الأمين</span>
+                    </dt>
+                    <dd id="viewAdminName">-</dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt>
+                      <i class="hgi hgi-stroke hgi-call" aria-hidden="true"></i
+                      ><span class="nds-label">هاتف مكتب الأمين</span>
+                    </dt>
+                    <dd id="viewOfficePhone">-</dd>
+                  </div>
+                  <div class="nds-definition-item">
+                    <dt>
+                      <i class="hgi hgi-stroke hgi-customer-support" aria-hidden="true"></i
+                      ><span class="nds-label">هاتف خدمة العملاء</span>
+                    </dt>
+                    <dd id="viewSupportPhone">-</dd>
+                  </div>
+                  <div class="nds-definition-item" style="grid-column: span 2 !important">
+                    <dt>
+                      <i class="hgi hgi-stroke hgi-file-02" aria-hidden="true"></i
+                      ><span class="nds-label">سبب الإيقاف</span>
+                    </dt>
+                    <dd id="viewStopReason">-</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Details-->
+              <div class="nds-accordion cp-view-details">
+                <div class="nds-accordion-item" data-state="closed">
+                  <h2 class="nds-accordion-header">
+                    <button
+                      type="button"
+                      class="nds-btn nds-subtle nds-menu-btn nds-accordion-btn"
+                      aria-expanded="false"
+                      data-state="closed"
+                      aria-controls="adminContent"
+                    >
+                      <i class="hgi hgi-stroke hgi-user-check-01" aria-hidden="true"></i>
+                      <span class="nds-accordion-title">بيانات الأمين</span>
+                    </button>
+                  </h2>
+                  <div class="nds-accordion-collapse" id="adminContent" data-state="closed">
+                    <div class="nds-accordion-content">
+                      <div class="nds-accordion-body">
+                        <dl
+                          class="nds-definition-list nds-divided nds-grid cp-view-dl"
+                          style="--max-col: 2; --min-col: 1"
+                        >
+                          <div class="nds-definition-item">
+                            <dt>
+                              <i class="hgi hgi-stroke hgi-user-shield-02" aria-hidden="true"></i
+                              ><span class="nds-label">صورة الأمين</span>
+                            </dt>
+                            <dd id="viewPhoto">-</dd>
+                          </div>
+                          <div class="nds-definition-item">
+                            <dt>
+                              <i class="hgi hgi-stroke hgi-file-02" aria-hidden="true"></i
+                              ><span class="nds-label">نبذة عن الأمين</span>
+                            </dt>
+                            <dd id="viewBio">-</dd>
+                          </div>
+                          <div class="nds-definition-item">
+                            <dt>
+                              <i class="hgi hgi-stroke hgi-file-02" aria-hidden="true"></i
+                              ><span class="nds-label">الشهادات التعليمية</span>
+                            </dt>
+                            <dd id="viewEdu">-</dd>
+                          </div>
+                          <div class="nds-definition-item">
+                            <dt>
+                              <i class="hgi hgi-stroke hgi-file-02" aria-hidden="true"></i
+                              ><span class="nds-label">الخبرات العملية</span>
+                            </dt>
+                            <dd id="viewExp">-</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. Settings Edit Section-->
+            <section class="nds-content-section cp-add-page" id="settingsEditSection" hidden>
+              <p class="nds-note nds-block" data-status="error" id="editSettingsErrorAlert" style="display: none">
+                <span class="nds-label" id="editSettingsErrorText"
+                  >يرجى تعبئة كافة الحقول المطلوب تعبئتها بشكل صحيح.</span
+                >
+              </p>
+
+              <form class="cp-form" id="settingsEditForm" autocomplete="off" novalidate>
+                <!-- First Section : Website -->
+                <div class="nds-accordion cp-view-details">
+                  <div class="nds-accordion-item" data-state="open">
+                    <h2 class="nds-accordion-header">
+                      <button
+                        type="button"
+                        class="nds-btn nds-subtle nds-menu-btn nds-accordion-btn"
+                        aria-expanded="true"
+                        data-state="open"
+                        aria-controls="editSiteContent"
+                      >
+                        <i class="hgi hgi-stroke hgi-settings-01" aria-hidden="true"></i>
+                        <span class="nds-accordion-title">الموقع الإلكتروني</span>
+                      </button>
+                    </h2>
+                    <div class="nds-accordion-collapse" id="editSiteContent" data-state="open">
+                      <div class="nds-accordion-content">
+                        <div class="nds-accordion-body">
+                          <div class="form-parallel-grid">
+                            <div class="nds-form-container nds-select cp-required" data-required>
+                              <div class="nds-form-header">
+                                <label for="custom-select-site-status"
+                                  ><span class="nds-label">حالة الموقع</span></label
+                                >
+                              </div>
+                              <div class="nds-form-control">
+                                <input
+                                  type="text"
+                                  id="custom-select-site-status"
+                                  class="nds-input nds-select-input"
+                                  placeholder="اختر حالة الموقع"
+                                  readonly
+                                  required
+                                />
+                                <input
+                                  type="hidden"
+                                  name="siteStatus"
+                                  class="nds-select-value"
+                                  id="editSiteStatusValue"
+                                />
+                                <div class="nds-select-dropdown" hidden>
+                                  <div class="nds-select-options">
+                                    <button
+                                      type="button"
+                                      class="nds-btn nds-subtle nds-select-option"
+                                      data-value="يعمل"
+                                    >
+                                      <span class="nds-option-text"><span class="nds-label">يعمل</span></span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      class="nds-btn nds-subtle nds-select-option"
+                                      data-value="متوقف"
+                                    >
+                                      <span class="nds-option-text"><span class="nds-label">متوقف</span></span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="nds-form-container cp-required">
+                              <div class="nds-form-header">
+                                <label for="editOfficePhone"><span class="nds-label">هاتف مكتب الأمين</span></label>
+                              </div>
+                              <div class="nds-form-control">
+                                <input
+                                  type="text"
+                                  id="editOfficePhone"
+                                  name="officePhone"
+                                  class="nds-input"
+                                  dir="ltr"
+                                  placeholder="0125550000"
+                                  required
+                                />
+                              </div>
+                            </div>
+
+                            <div class="nds-form-container cp-required">
+                              <div class="nds-form-header">
+                                <label for="editSupportPhone"><span class="nds-label">هاتف خدمة العملاء</span></label>
+                              </div>
+                              <div class="nds-form-control">
+                                <input
+                                  type="text"
+                                  id="editSupportPhone"
+                                  name="supportPhone"
+                                  class="nds-input"
+                                  dir="ltr"
+                                  placeholder="920000000"
+                                  required
+                                />
+                              </div>
+                            </div>
+
+                            <div class="nds-form-container nds-textarea">
+                              <div class="nds-form-header">
+                                <label for="editStopReason"><span class="nds-label">سبب الإيقاف</span></label>
+                              </div>
+                              <div class="nds-form-control">
+                                <textarea
+                                  id="editStopReason"
+                                  name="editStopReason"
+                                  class="nds-textarea"
+                                  rows="2"
+                                  placeholder="سبب الإيقاف"
+                                ></textarea>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Second Section: Details-->
+                <div class="nds-accordion cp-view-details">
+                  <div class="nds-accordion-item" data-state="closed">
+                    <h2 class="nds-accordion-header">
+                      <button
+                        type="button"
+                        class="nds-btn nds-subtle nds-menu-btn nds-accordion-btn"
+                        aria-expanded="false"
+                        data-state="closed"
+                        aria-controls="editAdminContent"
+                      >
+                        <i class="hgi hgi-stroke hgi-user-check-01" aria-hidden="true"></i>
+                        <span class="nds-accordion-title">معلومات عن الأمين</span>
+                      </button>
+                    </h2>
+                    <div class="nds-accordion-collapse" id="editAdminContent" data-state="closed">
+                      <div class="nds-accordion-content">
+                        <div class="nds-accordion-body">
+                          <div class="form-parallel-grid">
+                            <div class="nds-form-container cp-required">
+                              <div class="nds-form-header">
+                                <label for="editAdminName"><span class="nds-label">اسم الأمين</span></label>
+                              </div>
+                              <div class="nds-form-control">
+                                <input
+                                  type="text"
+                                  id="editAdminName"
+                                  name="adminName"
+                                  class="nds-input"
+                                  placeholder="أدخل اسم الأمين..."
+                                  required
+                                />
+                              </div>
+                            </div>
+
+                            <div
+                              class="nds-form-container nds-file-upload"
+                              id="editUploadRowsDemo"
+                              data-auto-upload="true"
+                            >
+                              <div class="nds-form-header">
+                                <label for="editAdminPhoto"><span class="nds-label">صورة الأمين</span></label>
+                              </div>
+                              <div class="nds-form-control">
+                                <input
+                                  type="file"
+                                  id="editAdminPhoto"
+                                  class="nds-file-input"
+                                  accept=".png,.jpg,.jpeg,.heic"
+                                />
+                                <div class="nds-form-action" style="display: flex; gap: 6px; align-items: center">
+                                  <button type="button" class="nds-btn nds-neutral nds-md nds-browse-btn">
+                                    <i class="hgi hgi-stroke hgi-folder-01" aria-hidden="true"></i>
+                                    <span class="nds-label">استعراض الملفات</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    id="btnEditViewPhoto"
+                                    class="nds-btn nds-subtle nds-md nds-icon-only"
+                                    title="استعراض الصورة"
+                                    aria-label="استعراض الصورة"
+                                    style="display: none"
+                                  >
+                                    <i class="hgi hgi-stroke hgi-eye" aria-hidden="true"></i>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    id="btnEditRemovePhoto"
+                                    class="nds-btn nds-subtle nds-md nds-icon-only nds-destructive"
+                                    title="حذف الصورة"
+                                    aria-label="حذف الصورة"
+                                    style="display: none"
+                                  >
+                                    <i class="hgi hgi-stroke hgi-delete-02" aria-hidden="true"></i>
+                                  </button>
+                                </div>
+                              </div>
+                              <div class="nds-file-list" aria-live="polite"></div>
+                            </div>
+
+                            <div class="nds-form-container nds-textarea">
+                              <div class="nds-form-header">
+                                <label for="editAdminEducation"
+                                  ><span class="nds-label">الشهادات التعليمية</span></label
+                                >
+                              </div>
+                              <div class="nds-form-control">
+                                <textarea
+                                  id="editAdminEducation"
+                                  name="editAdminEducation"
+                                  class="nds-textarea"
+                                  rows="2"
+                                  placeholder="الشهادات التعليمية..."
+                                ></textarea>
+                              </div>
+                            </div>
+
+                            <div class="nds-form-container nds-textarea">
+                              <div class="nds-form-header">
+                                <label for="editAdminExperience"><span class="nds-label">الخبرات العملية</span></label>
+                              </div>
+                              <div class="nds-form-control">
+                                <textarea
+                                  id="editAdminExperience"
+                                  name="editAdminExperience"
+                                  class="nds-textarea"
+                                  rows="2"
+                                  placeholder="الخبرات العملية..."
+                                ></textarea>
+                              </div>
+                            </div>
+
+                            <div
+                              class="nds-form-container nds-textarea full-width-field"
+                              style="grid-column: span 2 !important"
+                            >
+                              <div class="nds-form-header">
+                                <label for="editAdminBio"><span class="nds-label">نبذة عن الأمين</span></label>
+                              </div>
+                              <div class="nds-form-control">
+                                <textarea
+                                  id="editAdminBio"
+                                  name="editAdminBio"
+                                  class="nds-textarea"
+                                  rows="2"
+                                  placeholder="نبذة عن الأمين..."
+                                ></textarea>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cp-form-actions nds-form-actions">
+                  <button type="submit" class="nds-btn nds-primary">
+                    <span class="nds-label">حفظ التعديلات</span>
+                  </button>
+                  <button type="button" id="btnCancelEdit" class="nds-btn nds-secondary-outline btn-cancel-action">
+                    <span class="nds-label">إلغاء الأمر</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- ===== Footer ===== -->
+          <footer class="cp-footer">
+            جميع الحقوق محفوظة لدى <a class="nds-link" href="#">أمانة العاصمة المقدسة</a> · تطوير: وكالة التحول الرقمي
+          </footer>
+        </div>
+      </div>
+    </main>
+
+    <dialog id="imgDialog" aria-labelledby="imgDialogTitle">
+      <div class="img-head">
+        <span class="section-sub-title" id="imgDialogTitle">صورة الأمين</span>
+        <button type="button" class="nds-btn nds-subtle nds-md nds-icon-only" id="imgClose" aria-label="إغلاق">
+          <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="img-body" id="imgDialogBody"></div>
+    </dialog>
+
+    <script src="../system-shell/cp-hijri.js"></script>
+
+    <script src="../system-shell/nds-alerts.js"></script>
+
+    <script src="../assets/js/pages/settings.js"></script>
+    <script defer src="../assets/js/nds-main.min.js"></script>
+  </body>
+</html>
